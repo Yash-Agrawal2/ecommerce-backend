@@ -3,8 +3,13 @@ package com.yashagrawal.ecommerce.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+
+import com.yashagrawal.ecommerce.dto.ProductRequest;
+import com.yashagrawal.ecommerce.dto.ProductResponse;
 import com.yashagrawal.ecommerce.entity.Product;
 import com.yashagrawal.ecommerce.service.ProductService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/products")
@@ -13,12 +18,12 @@ public class ProductController {
     private final ProductService productService;
 
     @PostMapping
-    public Product create(@RequestBody Product product) {
-        return productService.createProduct(product);
+    public ProductResponse create(@Valid @RequestBody ProductRequest request) {
+        return productService.createProduct(request);
     }
 
     @GetMapping
-    public List<Product> getAll() {
+    public List<ProductResponse> getAll() {
         return productService.getAllProducts();
     }
 }
