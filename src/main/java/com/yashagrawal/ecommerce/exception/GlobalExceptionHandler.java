@@ -19,4 +19,8 @@ public class GlobalExceptionHandler {
 
         return errors;
     }
+    @ExceptionHandler(ProductNotFoundException.class)
+    public Map<String, String> handleProductNotFound(ProductNotFoundException ex) {
+        return Map.of("error", ex.getMessage());
+    }
 }
